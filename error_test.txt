@@ -1,0 +1,60 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+python-lsp-black 1.2.1 requires black>=22.3.0, but you have black 0.0 which is incompatible.
+ypy-websocket 0.8.2 requires aiofiles<23,>=22.1.0, but you have aiofiles 23.2.1 which is incompatible.
+
+chainlit 1.0.200 requires aiofiles<24.0.0,>=23.1.0, but you have aiofiles 22.1.0 which is incompatible
+
+23.1.0,
+
+Please use langchain.prompts.PromptTemplate instead.
+  warnings.warn(
+C:\Users\DSM\anaconda3\envs\test\lib\site-packages\langchain\embeddings\__init__.py:29: LangChainDeprecationWarning: Importing embeddings from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.embeddings import HuggingFaceEmbeddings`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+C:\Users\DSM\anaconda3\envs\test\lib\site-packages\langchain\vectorstores\__init__.py:35: LangChainDeprecationWarning: Importing vector stores from langchain is 
+deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.vectorstores import FAISS`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+C:\Users\DSM\anaconda3\envs\test\lib\site-packages\langchain\llms\__init__.py:548: LangChainDeprecationWarning: Importing LLMs from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.llms import CTransformers`.
+
+To install langchain-community run `pip install -U langchain-community`.
+
+
+1 validation error for StuffDocumentsChain
+__root__
+  document_variable_name context was not found in llm_chain input_variables: ['', 'question'] (type=value_error)
+Traceback (most recent call last):
+
+
+[Document(page_content='ChakanLDAP 관리자  가이드  \n \n \n242 페이지', metadata={'source': 'data\\0. ChakanLDAP_관리자_가이드_v4.5.0.pdf', 'page': 241}), Document(page_content='참조하십시오 . \n외부 변경 로그 데이터  암호화  \n노트 \n이 기능은  ChakanLDAP  디렉터리  서버 3.5의 새로운  기능입니다 .', metadata={'source': 'data\\0. ChakanLDAP_관리자_가이드_v4.5.0.pdf', 'page': 218})]
+
+'''
+@cl.on_message
+async def main(message):
+    chain = cl.user_session.get("chain")
+    cb = cl.AsyncLangchainCallbackHandler(
+        stream_final_answer = True, 
+        answer_prefix_tokens=["FINAL", "ANSWER"]
+    )
+    cb.answer_reached = True
+    res = await chain.acall(message.content, callbacks=[cb])
+    answer = res["result"]
+    source_documents = res["source_documents"]
+    
+    text_elements = []  # type: List[cl.Text]
+    print(source_documents)
+    if source_documents:
+        print("\n")
+        answer += f"\nSources:" + str(source_documents)
+    else:
+        answer += "\nNo sources found"
+    await cl.Message(content=answer, elements=text_elements).send()
+'''
